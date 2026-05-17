@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics | Vermillion Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>body { background: var(--ivory); }</style>
+</head>
+<body>
+    <nav class="admin-nav">
+        <div class="nav-logo" style="color: var(--white);">Vermillion<span>.</span> <span style="font-size: 1rem; color: var(--gold); font-weight: normal; font-family: 'Inter', sans-serif;">Admin</span></div>
+        <div style="display: flex; gap: 24px;">
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_analytics') }}" style="color: var(--gold);">Analytics</a>
+            <a href="{{ url_for('index') }}" target="_blank">View Site &#8599;</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 40px; padding-bottom: 80px;">
+        <h1 style="margin-bottom: 32px;">Engagement Analytics</h1>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px;">
+            <div>
+                <h3 style="margin-bottom: 16px; border-bottom: 2px solid var(--crimson); padding-bottom: 8px; display: inline-block;">Traffic Sources</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Source Area</th>
+                            <th>Total Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in views_by_source %}
+                        <tr>
+                            <td style="text-transform: capitalize; font-weight: 500;">{{ s.source }}</td>
+                            <td>{{ s.cnt }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p style="font-size: 0.85rem; color: var(--muted); margin-top: 16px;">This shows where users are discovering content. High Wander views indicate strong serendipity discovery.</p>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 16px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; display: inline-block;">Highest Like/View Ratio</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Artwork Title</th>
+                            <th>Like Rate</th>
+                            <th>Likes</th>
+                            <th>Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in like_rates %}
+                        <tr>
+                            <td>{{ r.title }}</td>
+                            <td style="font-weight: 600; color: var(--crimson);">{{ r.like_rate }}%</td>
+                            <td>{{ r.total_likes }}</td>
+                            <td style="color: var(--muted);">{{ r.total_views }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="margin-top: 48px;">
+            <h3 style="margin-bottom: 16px; border-bottom: 2px solid var(--charcoal); padding-bottom: 8px; display: inline-block;">Wander Mode Dwell Time</h3>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Content ID</th>
+                        <th>Type</th>
+                        <th>Avg Seconds Spent</th>
+                        <th>Total Appearances</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in wander_stats %}
+                    <tr>
+                        <td>#{{ w.content_id }}</td>
+                        <td style="text-transform: capitalize;">{{ w.content_type }}</td>
+                        <td style="font-weight: 600; color: var(--crimson);">{{ w.avg_sec|round(1) }}s</td>
+                        <td>{{ w.cnt }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p style="font-size: 0.85rem; color: var(--muted); margin-top: 16px;">Pieces with the highest average dwell time are the ones that stop users from clicking "Keep Walking" immediately.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}About | Vermillion Gallery{% endblock %}
+
+{% block content %}
+<div class="container fade-in" style="min-height: 100vh;">
+    <div class="about-hero">
+        <h1>Art & Poetry That Speaks Before You Ask</h1>
+        <p style="color: var(--crimson); font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic;">A sanctuary for the serendipitous.</p>
+    </div>
+
+    <div class="about-content">
+        <p>Existing digital art galleries often fail us in a fundamental way: they show us exactly what we searched for, but rarely what might move us. Real museums are memorable precisely because you turn a corner and something unexpected stops you in your tracks.</p>
+        
+        <p>Vermillion Gallery was built to replicate that serendipity in the digital space. We are built around three core principles:</p>
+        
+        <h2>1. Feel First, Understand Second</h2>
+        <p>Artwork and poems are experienced before they are explained. In our <a href="{{ url_for('wander') }}" style="color: var(--crimson); text-decoration: underline;">Wander Mode</a>, the title and meaning fade in only after the piece has already landed, allowing you to react purely to the image or the words before context shapes your perception.</p>
+
+        <h2>2. Mood Drives Everything</h2>
+        <p>We use a shared emotional vocabulary to connect paintings and poems across sections. When you view a piece of art, we pair it with a poem that resonates with the same emotional frequency. This cross-medium discovery is the heartbeat of Vermillion.</p>
+
+        <h2>3. Every View is a Story</h2>
+        <p>We don't track you across the web, but we do pay attention to what makes you pause. In Wander mode, we measure the silence — how long you look before clicking away. It is the most honest engagement metric we have.</p>
+
+        <div style="margin-top: 60px; padding: 40px; background: rgba(155,28,28,0.05); border-radius: var(--radius); text-align: center;">
+            <h3 style="margin-bottom: 16px; color: var(--charcoal);">Experience the Gallery</h3>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('gallery') }}" class="btn btn-primary">Enter the Canvas Wall</a>
+                <a href="{{ url_for('wander') }}" class="btn btn-outline" style="border-color: var(--charcoal); color: var(--charcoal);">Try Wander Mode</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

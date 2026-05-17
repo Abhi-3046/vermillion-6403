@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">Welcome to Vermillion</span>
+        <h1>Art & Poetry That <em>Speaks</em> Before You Ask</h1>
+        <p class="hero-tagline">A curated sanctuary where visual art and poetry are connected by mood, emotion, and meaning. Experience gallery curation reimagined.</p>
+        <div class="hero-ctas">
+            <a href="{{ url_for('gallery') }}" class="btn btn-primary">Enter Gallery</a>
+            <a href="{{ url_for('poetry') }}" class="btn btn-outline">Read Poetry</a>
+            <a href="{{ url_for('wander') }}" class="btn btn-outline" style="border-color: var(--gold); color: var(--gold);">Wander Mode</a>
+        </div>
+    </div>
+</section>
+
+<div class="section-toggle">
+    <a href="{{ url_for('gallery') }}" class="toggle-btn active">The Canvas Wall</a>
+    <a href="{{ url_for('poetry') }}" class="toggle-btn">The Written Wall</a>
+    <a href="{{ url_for('wander') }}" class="toggle-btn">Wander Mode</a>
+</div>
+
+<div class="container fade-in" style="padding-top: 60px;">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px;">
+        <div>
+            <h2 style="font-size: 2rem; color: var(--charcoal);">Featured Artworks</h2>
+            <p style="color: var(--muted); margin-top: 8px;">The most moving pieces on our Canvas Wall.</p>
+        </div>
+        <a href="{{ url_for('gallery') }}" style="color: var(--crimson); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">View All &rarr;</a>
+    </div>
+
+    <div class="art-grid" style="margin-bottom: 80px;">
+        {% for art in artworks %}
+        <div class="art-card" onclick="window.location='{{ url_for('artwork_detail', id=art.id) }}'">
+            <div class="card-image">
+                <img src="{{ art.image_url }}" alt="{{ art.title }}" loading="lazy">
+                <div class="card-mood">
+                    {% for t in art.mood_tags.split(',') %}
+                    <span class="mood-badge">{{ t.strip() }}</span>
+                    {% endfor %}
+                </div>
+                <div class="card-overlay">
+                    <h3>{{ art.title }}</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <h3>{{ art.title }}</h3>
+                <div class="artist-name">{{ art.artist_name }}</div>
+                <div class="card-stats">
+                    <span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        {{ art.total_views }}
+                    </span>
+                    <span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="{% if art.total_likes > 0 %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        {{ art.total_likes }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px;">
+        <div>
+            <h2 style="font-size: 2rem; color: var(--charcoal);">Featured Poetry</h2>
+            <p style="color: var(--muted); margin-top: 8px;">Words that resonate across the gallery.</p>
+        </div>
+        <a href="{{ url_for('poetry') }}" style="color: var(--crimson); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Read All &rarr;</a>
+    </div>
+
+    <div class="poem-grid" style="margin-bottom: 100px;">
+        {% for poem in poems %}
+        <div class="poem-card" onclick="window.location='{{ url_for('poem_detail', id=poem.id) }}'">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px; gap: 6px;">
+                {% for t in poem.mood_tags.split(',') %}
+                <span class="mood-badge" style="background: rgba(155,28,28,0.1); color: var(--crimson);">{{ t.strip() }}</span>
+                {% endfor %}
+            </div>
+            <div class="poem-teaser">"{{ poem.teaser | replace('\n', '<br>') | safe }}"</div>
+            <div class="poem-meta">
+                <span class="poet-name">{{ poem.poet_name }}</span>
+                <span class="genre-tag">{{ poem.genre }}</span>
+            </div>
+            <div class="card-stats" style="margin-top: 20px;">
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    {{ poem.total_views }}
+                </span>
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="{% if poem.total_likes > 0 %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    {{ poem.total_likes }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}The Canvas Wall — Vermillion Gallery{% endblock %}
+
+{% block content %}
+<div class="section-toggle" style="padding-top: 90px; border-bottom: none; background: transparent;">
+    <a href="{{ url_for('gallery') }}" class="toggle-btn active">The Canvas Wall</a>
+    <a href="{{ url_for('poetry') }}" class="toggle-btn">The Written Wall</a>
+    <a href="{{ url_for('wander') }}" class="toggle-btn">Wander Mode</a>
+</div>
+
+<div class="section-head fade-in" style="padding-top: 20px;">
+    <h1>The Canvas Wall</h1>
+    <p>Filter by mood to find art that speaks to your current state.</p>
+</div>
+
+<div class="container fade-in">
+    <form action="{{ url_for('gallery') }}" method="GET" class="filter-bar">
+        <div class="mood-chips">
+            <a href="{{ url_for('gallery') }}" class="mood-chip {% if not current_mood %}active{% endif %}">All</a>
+            {% for m in moods %}
+            <a href="{{ url_for('gallery', mood=m, artist=current_artist, era=current_era, search=current_search) }}" class="mood-chip {% if current_mood == m %}active{% endif %}">{{ m }}</a>
+            {% endfor %}
+            <input type="hidden" name="mood" value="{{ current_mood }}">
+        </div>
+        <div style="flex-grow: 1;"></div>
+        <select name="artist" class="filter-select" onchange="this.form.submit()">
+            <option value="">All Artists</option>
+            {% for a in artists %}
+            <option value="{{ a.id }}" {% if current_artist|string == a.id|string %}selected{% endif %}>{{ a.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="era" class="filter-select" onchange="this.form.submit()">
+            <option value="">All Eras</option>
+            <option value="Classical" {% if current_era == 'Classical' %}selected{% endif %}>Classical</option>
+            <option value="Modern" {% if current_era == 'Modern' %}selected{% endif %}>Modern</option>
+            <option value="Contemporary" {% if current_era == 'Contemporary' %}selected{% endif %}>Contemporary</option>
+        </select>
+        <input type="text" name="search" class="search-box" placeholder="Search titles..." value="{{ current_search }}">
+    </form>
+
+    <div class="art-grid" style="padding-bottom: 100px;">
+        {% for art in artworks %}
+        <div class="art-card" onclick="window.location='{{ url_for('artwork_detail', id=art.id) }}'">
+            <div class="card-image">
+                <img src="{{ art.image_url }}" alt="{{ art.title }}" loading="lazy">
+                <div class="card-mood">
+                    {% for t in art.mood_tags.split(',') %}
+                    <span class="mood-badge">{{ t.strip() }}</span>
+                    {% endfor %}
+                </div>
+                <div class="card-overlay">
+                    <h3>{{ art.title }}</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <h3>{{ art.title }}</h3>
+                <div class="artist-name">{{ art.artist_name }}</div>
+                <div class="card-stats">
+                    <span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <span id="view-count-artwork-{{ art.id }}">{{ art.total_views }}</span>
+                    </span>
+                    <button class="like-btn {% if art.id in session.get('liked_artworks', []) %}liked{% endif %}" onclick="event.stopPropagation(); toggleLike('artwork', {{ art.id }}, this)" aria-label="Like">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="like-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        <span class="like-count">{{ art.total_likes }}</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 60px; color: var(--muted);">
+            <p>No artworks found matching your current filters.</p>
+            <a href="{{ url_for('gallery') }}" class="btn btn-outline" style="margin-top: 20px; color: var(--charcoal); border-color: rgba(0,0,0,0.2);">Clear Filters</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

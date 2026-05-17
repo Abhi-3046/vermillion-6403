@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vermillion Gallery (Static Preview)</title>
+    <!-- Directly linked CSS for static viewing -->
+    <link rel="stylesheet" href="./static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">Vermillion<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Poetry</a></li>
+                <li><a href="#">Wander</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#" class="nav-cta">Enter Gallery</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Welcome to Vermillion</span>
+            <h1>Art & Poetry That <em>Speaks</em> Before You Ask</h1>
+            <p class="hero-tagline">A curated sanctuary where visual art and poetry are connected by mood, emotion, and meaning. Experience gallery curation reimagined.</p>
+            <div class="hero-ctas">
+                <a href="#" class="btn btn-primary">Enter Gallery</a>
+                <a href="#" class="btn btn-outline">Read Poetry</a>
+                <a href="#" class="btn btn-outline" style="border-color: var(--gold); color: var(--gold);">Wander Mode</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <div class="section-toggle">
+        <a href="#" class="toggle-btn active">The Canvas Wall</a>
+        <a href="#" class="toggle-btn">The Written Wall</a>
+        <a href="#" class="toggle-btn">Wander Mode</a>
+    </div>
+
+    <div class="container fade-in" style="padding-top: 60px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px;">
+            <div>
+                <h2 style="font-size: 2rem; color: var(--charcoal);">Featured Artworks</h2>
+                <p style="color: var(--muted); margin-top: 8px;">The most moving pieces on our Canvas Wall.</p>
+            </div>
+            <a href="#" style="color: var(--crimson); font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">View All &rarr;</a>
+        </div>
+
+        <div class="art-grid" style="margin-bottom: 80px;">
+            <!-- Dummy Art Card 1 -->
+            <div class="art-card">
+                <div class="card-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night" loading="lazy">
+                    <div class="card-mood">
+                        <span class="mood-badge">wonder</span>
+                        <span class="mood-badge">hope</span>
+                    </div>
+                    <div class="card-overlay">
+                        <h3>The Starry Night</h3>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>The Starry Night</h3>
+                    <div class="artist-name">Vincent van Gogh</div>
+                    <div class="card-stats">
+                        <span style="color: var(--muted); display: flex; align-items: center; gap: 4px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            124
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dummy Art Card 2 -->
+            <div class="art-card">
+                <div class="card-image">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/7/74/Guernica.jpg" alt="Guernica" loading="lazy">
+                    <div class="card-mood">
+                        <span class="mood-badge">war</span>
+                        <span class="mood-badge">grief</span>
+                    </div>
+                    <div class="card-overlay">
+                        <h3>Guernica</h3>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>Guernica</h3>
+                    <div class="artist-name">Pablo Picasso</div>
+                    <div class="card-stats">
+                        <span style="color: var(--muted); display: flex; align-items: center; gap: 4px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            342
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Vermillion Gallery — Art & Poetry That Speaks Before You Ask</p>
+    </footer>
+    
+    <script src="./static/js/main.js"></script>
+</body>
+</html>

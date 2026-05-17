@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Vermillion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>body { background: var(--ivory); }</style>
+</head>
+<body>
+    <nav class="admin-nav">
+        <div class="nav-logo" style="color: var(--white);">Vermillion<span>.</span> <span style="font-size: 1rem; color: var(--gold); font-weight: normal; font-family: 'Inter', sans-serif;">Admin</span></div>
+        <div style="display: flex; gap: 24px;">
+            <a href="{{ url_for('admin_dashboard') }}" style="color: var(--gold);">Dashboard</a>
+            <a href="{{ url_for('admin_analytics') }}">Analytics</a>
+            <a href="{{ url_for('index') }}" target="_blank">View Site &#8599;</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container fade-in" style="padding-top: 40px; padding-bottom: 80px;">
+        <h1 style="margin-bottom: 32px;">Overview</h1>
+
+        <div class="admin-grid">
+            <div class="stat-card">
+                <div class="stat-num">{{ total_art_views + total_poem_views }}</div>
+                <div class="stat-label">Total Views</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">{{ avg_dwell }}s</div>
+                <div class="stat-label">Avg Wander Dwell</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">{{ art_count }}</div>
+                <div class="stat-label">Artworks</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">{{ poem_count }}</div>
+                <div class="stat-label">Poems</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px;">
+            <div>
+                <h3 style="margin-bottom: 16px; border-bottom: 2px solid var(--crimson); padding-bottom: 8px; display: inline-block;">Top Artworks</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Artist</th>
+                            <th>Likes</th>
+                            <th>Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in top_art %}
+                        <tr>
+                            <td>{{ a.title }}</td>
+                            <td style="color: var(--muted);">{{ a.artist_name }}</td>
+                            <td style="font-weight: 600; color: var(--crimson);">{{ a.total_likes }}</td>
+                            <td>{{ a.total_views }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div>
+                <h3 style="margin-bottom: 16px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; display: inline-block;">Top Poems</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Poet</th>
+                            <th>Likes</th>
+                            <th>Views</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in top_poems %}
+                        <tr>
+                            <td>{{ p.title }}</td>
+                            <td style="color: var(--muted);">{{ p.poet_name }}</td>
+                            <td style="font-weight: 600; color: var(--crimson);">{{ p.total_likes }}</td>
+                            <td>{{ p.total_views }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ artwork.title }} | Vermillion Gallery{% endblock %}
+{% block meta_desc %}{{ artwork.meaning | truncate(150) }}{% endblock %}
+
+{% block content %}
+<div class="container detail-page fade-in">
+    <a href="javascript:history.back()" style="display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 32px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+        Back
+    </a>
+
+    <div class="detail-hero">
+        <div class="detail-image">
+            <img src="{{ artwork.image_url }}" alt="{{ artwork.title }}">
+        </div>
+
+        <div class="detail-info">
+            <div class="detail-tags">
+                {% for t in artwork.mood_tags.split(',') %}
+                <a href="{{ url_for('gallery', mood=t.strip()) }}" class="mood-chip" style="font-size: 0.7rem; padding: 4px 12px; border-color: transparent; background: rgba(155,28,28,0.1); color: var(--crimson);">{{ t.strip() }}</a>
+                {% endfor %}
+            </div>
+
+            <h1>{{ artwork.title }}</h1>
+            <a href="{{ url_for('artist_profile', id=artwork.artist_id_ref) }}" class="detail-artist">{{ artwork.artist_name }}</a>
+            <div class="detail-meta">
+                {{ artwork.year }} &nbsp;|&nbsp; {{ artwork.medium }}<br>
+                {{ artwork.location }}
+            </div>
+
+            <div class="detail-actions">
+                <button class="detail-like {% if is_liked %}liked{% endif %}" onclick="toggleLike('artwork', {{ artwork.id }}, this, true)">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="{% if is_liked %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="like-count">{{ artwork.total_likes }}</span>
+                </button>
+                <div style="color: var(--muted); font-size: 0.9rem; display: flex; align-items: center; gap: 6px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span id="detail-views">{{ artwork.total_views }}</span> Views
+                </div>
+            </div>
+
+            <div class="detail-meaning">
+                <h3>Message / Meaning</h3>
+                <p>{{ artwork.meaning }}</p>
+            </div>
+
+            {% if paired_poem %}
+            <div class="paired-section">
+                <h3>Paired Poetry</h3>
+                <div class="paired-card" onclick="window.location='{{ url_for('poem_detail', id=paired_poem.id) }}'" style="cursor: pointer;">
+                    <div style="flex: 0 0 60px; height: 60px; background: rgba(155,28,28,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--crimson);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    </div>
+                    <div class="paired-info" style="flex-grow: 1;">
+                        <h4 style="margin-bottom: 2px;">{{ paired_poem.title }}</h4>
+                        <p style="margin-bottom: 8px;">by {{ paired_poem.poet_name }}</p>
+                        <p style="font-family: 'Playfair Display', serif; font-style: italic; color: var(--charcoal); font-size: 0.95rem;">"{{ paired_poem.teaser.split('\n')[0] }}..."</p>
+                    </div>
+                    <div style="color: var(--gold);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Log view
+    document.addEventListener('DOMContentLoaded', () => {
+        logView('artwork', {{ artwork.id }}, document.referrer.includes('wander') ? 'wander' : 'gallery');
+    });
+</script>
+{% endblock %}

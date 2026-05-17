@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wander | Vermillion Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Specific overrides for wander to ensure no scrollbars */
+        body { background: #0a0a0a; overflow: hidden; margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <button class="wander-close" onclick="window.location='{{ url_for('gallery') }}'" aria-label="Exit Wander Mode">&times;</button>
+    
+    <div class="wander-room" id="wander-room">
+        <div class="wander-loading" id="wander-loading">Stepping into the dark...</div>
+        <div class="wander-piece" id="wander-container" style="display: none;">
+            <!-- Content injected here via JS -->
+        </div>
+        <div class="wander-controls" id="wander-controls" style="display: none;">
+            <button class="wander-btn walk" onclick="nextPiece('walked_past')">Keep Walking</button>
+            <button class="wander-btn stay" onclick="stayHere()">Stay Here</button>
+        </div>
+        <div class="wander-dots" id="wander-dots">
+            <!-- Dots injected via JS -->
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/wander.js') }}"></script>
+</body>
+</html>

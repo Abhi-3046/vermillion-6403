@@ -1,0 +1,618 @@
+Vermillion Gallery  |  Art & Poetry Reference  |  v1.0  |  May 2025
+ VERMILLION GALLERY
+ 
+ Artist & Poet Reference
+ Project Content Document
+ 
+ 5 Painters · 6 Poets · 34 Works
+ v1.0 · May 2025
+ 
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 2
+About This Document
+This document is the complete content reference for the Vermillion Gallery web project — listing every artist and
+poet whose work will be featured at launch, along with their biographies, selected works, mood classifications, and
+the meaning each piece communicates to visitors.
+All content is organised by creator type: Painters first, then Poets. Each entry includes the creator biography, a
+famous quote, and a detailed breakdown of every artwork or poem selected for the gallery. Mood tags shown on
+each work are the exact tags that will be stored in the MySQL database and used by the automatic pairing system to
+connect paintings with poems across sections.
+Works marked with public domain status may be used freely. Banksy's street art is documented from publicly
+available photography. All poem texts are either public domain or will be sourced from open literary archives.
+Category
+Count
+Eras Covered
+Mood Tags Used
+Painters
+5
+Classical, Modern, Contemporary
+hope, loss, protest, peace, war, grief, rage, identity, pain, resilience, wonder, melancholy, freedom
+Poets
+6
+Classical, Modern, Contemporary
+hope, grief, wonder, love, peace, identity, resilience, freedom, joy, loss, melancholy, rage, pain
+Total Works
+34
+1250 – 2008
+All 15 gallery mood tags represented
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 3
+ PART ONE
+ 
+ Painters
+ 
+BANKSY
+ PAINTER
+ 
+Banksy
+British · c. 1974 – present · Contemporary · Street Art / Stencil Graffiti
+Banksy is an anonymous England-based street artist, political activist, and film director whose satirical street art
+and subversive epigrams combine dark humour with graffiti executed in a distinctive stenciling technique. His
+works of political and social commentary have appeared on streets, walls, and bridges of cities throughout the
+world. Banksy's identity has never been publicly confirmed, which has become as iconic as the work itself. His art
+is often created illegally in public spaces, yet has been exhibited in galleries and sold at auction for millions. He
+challenges the commodification of art, surveillance culture, war, capitalism, and hypocrisy — often with a single
+image and no words at all.
+“Art should comfort the disturbed and disturb the comfortable.”
+Selected Paintings
+1
+Girl with Balloon
+2002 · Spray paint / Stencil
+hope · loss
+"Hope is fragile — it floats away just as you reach for it. The red heart-shaped balloon just out of a small girl's
+reach has become one of the most recognized symbols of fleeting hope in contemporary art."
+Location: South Bank, London · Voted the UK's favourite artwork in a 2017 Samsung poll
+2
+Flower Thrower
+2003 · Spray paint / Stencil
+protest · peace
+"True protest is choosing love over violence. A masked figure in the posture of throwing a weapon instead hurls
+a bouquet of flowers — the most enduring image of non-violent resistance in street art."
+Location: Jerusalem
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 4
+3
+Napalm (Can't Beat That Feeling)
+2004 · Screen print
+war · grief
+"War destroys childhood while corporations profit. Mickey Mouse and Ronald McDonald escort the Vietnamese
+girl from Nick Ut's Napalm photograph — a brutal collision of consumer joy and historical horror."
+Location: Various
+4
+One Nation Under CCTV
+2008 · Spray paint
+protest · identity
+"We surrendered our privacy and called it security. Painted illegally under CCTV surveillance, then
+photographed by police — the act of creating the piece became part of its meaning."
+Location: Newman Street, London
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 5
+FRIDA KAHLO
+ PAINTER
+ 
+Frida Kahlo
+Mexican · 1907 – 1954 · Modern · Oil on canvas / Masonite — Surrealism, Magical Realism
+Frida Kahlo de Rivera was a Mexican painter known for her many portraits, self-portraits, and works inspired by
+the nature and artifacts of Mexico. Her paintings often had strong autobiographical elements and mixed realism
+with fantasy. She is known for depicting pain, identity, postcolonialism, gender, class, and race in Mexican society
+with unflinching honesty. Kahlo suffered lifelong physical agony after a near-fatal bus accident at age 18, which
+left her bedridden for months and in chronic pain for the rest of her life. Rather than hide this pain, she made it the
+subject of her art — transforming personal suffering into one of the most powerful bodies of work in 20th-century
+painting. Her work was mostly overlooked during her lifetime but is now celebrated globally.
+“I paint my own reality. The only thing I know is that I paint because I need to, and I paint whatever passes
+through my head without any other consideration.”
+Selected Paintings
+1
+The Two Fridas
+1939 · Oil on canvas
+identity · grief · love
+"Identity torn between two worlds — loved and unloved self. Two versions of Frida sit side by side, hearts
+exposed and connected by a single vein: one heart whole, one cut open and bleeding. Painted during her divorce
+from Diego Rivera."
+Location: Museo de Arte Moderno, Mexico City
+2
+The Broken Column
+1944 · Oil on masonite
+pain · resilience
+"A body that refused to stop. Her spine replaced by a crumbling Ionic column, her body pierced by nails, tears
+running down her face — and yet she stands. Painted during the most painful period of her physical decline."
+Location: Museo Dolores Olmedo, Mexico City
+3
+Self-Portrait with Thorn Necklace and Hummingbird
+1940 · Oil on canvas
+pain · identity
+"Suffering worn as decoration, resilience as beauty. A thorn necklace draws blood at her neck while a dead
+hummingbird — said to bring luck in love — hangs from it. She looks directly at the viewer, unflinching."
+Location: Nickolas Muray Collection, USA
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 6
+4
+My Birth
+1932 · Oil on metal
+grief · resilience
+"Life begins in suffering; existence itself is an act of courage. Painted after a miscarriage, it shows a figure
+being born beneath a sheet, watched over by a portrait of the Virgin of Sorrows. Birth and death occupy the
+same frame."
+Location: Private Collection
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 7
+PABLO PICASSO
+ PAINTER
+ 
+Pablo Picasso
+Spanish · 1881 – 1973 · Modern · Oil on canvas — Cubism, Surrealism, Expressionism
+Pablo Ruiz Picasso was a Spanish painter, sculptor, printmaker, ceramicist and theatre designer who spent most of
+his adult life in France. Regarded as one of the most influential artists of the 20th century, he is known for
+co-founding the Cubist movement, the invention of constructed sculpture, the co-invention of collage, and for the
+wide variety of styles that he helped develop and explore. Picasso created more than 20,000 works over seven
+decades. His political engagement deepened through the Spanish Civil War, and Guernica — his response to the
+Nazi bombing of a Basque town — became the defining anti-war artwork of the century and one of the most
+politically powerful paintings ever made.
+“Every act of creation is first an act of destruction.”
+Selected Paintings
+1
+Guernica
+1937 · Oil on canvas
+war · grief · rage
+"The horrors of war made permanent and undeniable. Painted in response to the Nazi bombing of the Basque
+town of Guernica, it depicts fragmented figures, a screaming horse, a grieving mother, a broken soldier — all in
+agonized monochrome. It refuses to let the world forget."
+Location: Museo Reina Sofia, Madrid
+2
+The Weeping Woman
+1937 · Oil on canvas
+grief · pain
+"Grief has no single face — it distorts everything. Painted as a companion to Guernica, it shows a woman
+pressing a handkerchief to her shattered face. The fragmentation is grief made visual — the way sorrow breaks
+the world into pieces."
+Location: Tate Modern, London
+3
+Dove of Peace
+1949 · Lithograph
+peace · hope
+"One simple line became the world's symbol for peace. Originally created as a poster for the World Peace
+Council, Picasso's lithograph of a dove became the universal icon of pacifism — reproduced billions of times
+across a century of conflict."
+Location: Various (mass reproduced)
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 8
+VINCENT VAN GOGH
+ PAINTER
+ 
+Vincent van Gogh
+Dutch · 1853 – 1890 · Classical / Post-Impressionist · Oil on canvas — Post-Impressionism
+Vincent Willem van Gogh was a Dutch Post-Impressionist painter who posthumously became one of the most
+famous and influential figures in the history of Western art. In a decade, he created about 2,100 artworks, including
+around 860 oil paintings. He suffered from severe mental illness throughout his life, spending time in psychiatric
+hospitals, and died at 37 from a gunshot wound under disputed circumstances. Van Gogh sold only one painting
+during his lifetime. His work is now recognised for its raw emotional power, bold use of color, and the way it
+transforms inner psychological states into visible paint — each brushstroke a record of feeling rather than
+observation.
+“I dream of painting and then I paint my dream.”
+Selected Paintings
+1
+The Starry Night
+1889 · Oil on canvas
+wonder · hope · melancholy
+"The sky as seen by someone for whom the world is almost too intense to bear. Painted from his room in the
+Saint-Paul-de-Mausole asylum, the swirling night sky is both turbulent and transcendent — loneliness
+transformed into cosmic beauty."
+Location: Museum of Modern Art, New York
+2
+Sorrowing Old Man (At Eternity's Gate)
+1890 · Oil on canvas
+grief · pain
+"Grief so heavy the body folds under it. An old man sits with his face buried in his hands — the posture of a
+person utterly undone. Van Gogh painted this in the final months of his life, and it carries the weight of every
+year he suffered."
+Location: Kroller-Muller Museum, Netherlands
+3
+Wheat Field with Crows
+1890 · Oil on canvas
+melancholy · freedom
+"Turbulence, freedom, and the shadow of ending — all at once. One of the last paintings van Gogh made, a
+wheat field under an ominous dark sky with crows rising from the path. It has been read as farewell, as rage, and
+as beauty coexisting with dread."
+Location: Van Gogh Museum, Amsterdam
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 9
+4
+The Potato Eaters
+1885 · Oil on canvas
+grief · identity
+"Dignity lives in poverty — these hands earned every bite. A family of peasants eat their modest meal by
+lamplight. Van Gogh deliberately made them coarse and unglamorous — insisting the painting honor the true
+texture of their lives, not romanticize it."
+Location: Van Gogh Museum, Amsterdam
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 10
+EDVARD MUNCH
+ PAINTER
+ 
+Edvard Munch
+Norwegian · 1863 – 1944 · Classical / Expressionist · Oil on canvas / Pastels / Lithograph — Expressionism
+Edvard Munch was a Norwegian painter whose best known work, The Scream, has become one of the most iconic
+images of world art. Munch's childhood was overshadowed by illness, bereavement and the unease of his father.
+His work explores anxiety, illness, and death — long before these were acceptable subjects in fine art. He wrote of
+his most famous work: 'I was walking along a path with friends — the sun was setting — suddenly the sky turned
+blood red. I paused, feeling exhausted, and leaned on the fence — there was blood and tongues of fire above the
+blue-black fjord and the city — my friends walked on, and I stood there trembling with anxiety — and I sensed an
+infinite scream passing through nature.' His work preceded and deeply influenced Expressionism.
+“From my rotting body, flowers shall grow and I am in them and that is eternity.”
+Selected Paintings
+1
+The Scream
+1893 · Oil, tempera and pastel on cardboard
+rage · pain · wonder
+"The overwhelming dread of modern existence — we all know this feeling. A figure with an agonized expression
+stands against a blood-red sky on a bridge, hands pressed to face, mouth open in a silent scream. It is not a
+painting of one moment but of every moment anxiety has ever felt like this."
+Location: National Museum, Oslo
+2
+Madonna
+1894 · Oil on canvas
+love · melancholy
+"Life, death, and desire collapsed into one face. A woman with closed eyes and flowing hair stands in an almost
+religious posture — but the original lithograph version included a foetus in the corner. Birth, pleasure, and
+mortality occupy the same sacred space."
+Location: National Museum, Oslo
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 11
+ PART TWO
+ 
+ Poets
+ 
+RUMI (JALAL AD-DIN MUHAMMAD RUMI)
+ POET
+ 
+Rumi (Jalal ad-Din Muhammad Rumi)
+Persian (born in present-day Afghanistan) · 1207 – 1273 · Classical · Sufi Poetry — Masnavi, Ghazals, Rubai
+Jalal ad-Din Muhammad Rumi was a 13th-century Persian poet, Sufi mystic, jurist, and theologian whose works
+are widely read today in translation. His major work, the Masnavi (Spiritual Couplets), is a vast poem of around
+25,000 verses and is considered one of the greatest works of Persian literature. Rumi's poetry is united by a search
+for divine love and human unity — his words dissolve the boundaries between self and other, grief and joy, earthly
+and divine. His friendship with the mystic Shams of Tabriz transformed his life and became the burning centre of
+much of his greatest poetry. Though he wrote in Persian, his work transcends language — it has been read, sung,
+and wept over in dozens of cultures for eight centuries.
+“Out beyond ideas of wrongdoing and rightdoing, there is a field. I'll meet you there.”
+Selected Poems
+1
+The Guest House
+c. 1250 · Poem (Masnavi)
+grief · hope · wonder
+"Every emotion — even pain — is a visitor worth welcoming. Rumi asks us to receive each feeling that arrives —
+joy, depression, meanness — as an unexpected guest, because each has been sent as a guide from beyond."
+Location: Masnavi, Book V · Genre: Free Verse / Sufi lyric
+2
+Out Beyond Ideas
+c. 1250 · Poem (Ghazal)
+peace · wonder · love
+"There is a field beyond right and wrong — meet me there. Perhaps the most quoted Rumi poem in the modern
+world, it dissolves every argument by pointing to what exists before judgment."
+Location: Divan-e Shams-e Tabrizi · Genre: Ghazal
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 12
+3
+Don't Grieve
+c. 1250 · Poem (Masnavi)
+grief · hope
+"Anything you lose comes back in another form. A poem of radical consolation — the reed cut from the reed bed
+cries, but that very crying becomes music. Loss and beauty are the same process."
+Location: Masnavi · Genre: Lyric
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 13
+KHALIL GIBRAN
+ POET
+ 
+Khalil Gibran
+Lebanese-American · 1883 – 1931 · Modern · Prose Poetry, Philosophical Poetry — Arabic and English
+Khalil Gibran was a Lebanese-American writer, poet, and visual artist. His 1923 book The Prophet — a collection
+of 26 prose poems delivered by a prophet departing a city — is one of the best-selling books of the 20th century
+and has never been out of print. Gibran is the third best-selling poet in history. His work blends Eastern Sufi
+mysticism with Western themes of love, death, and the human condition, written in a style that feels ancient and
+completely contemporary at once. His poetry does not comfort you with easy answers — it expands you until the
+questions feel like their own answer.
+“Your children are not your children. They are the sons and daughters of Life's longing for itself.”
+Selected Poems
+1
+On Love
+1923 · Prose poem
+love · pain · wonder
+"Love possesses nothing and is possessed by nothing — it is its own country. Gibran's vision of love is
+demanding and liberating: it crowns you and crucifies you, threshes you to make you naked, kneads you to make
+you supple."
+Location: The Prophet · Genre: Prose Poetry
+2
+On Children
+1923 · Prose poem
+love · freedom · wonder
+"Your children are not yours — they belong to life itself. One of the most quoted poems given at funerals,
+graduations, and births. Parents are the bow, children are the living arrows — the archer bends the bow with
+might so the arrow goes swift and far."
+Location: The Prophet · Genre: Prose Poetry
+3
+On Pain
+1923 · Prose poem
+pain · resilience · wonder
+"Pain is the physician inside you, healing what you cannot see. Much of your pain is self-chosen, Gibran says —
+it is the bitter potion by which the physician within you heals your sick self."
+Location: The Prophet · Genre: Prose Poetry
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 14
+LANGSTON HUGHES
+ POET
+ 
+Langston Hughes
+American · 1902 – 1967 · Modern · Free Verse, Jazz Poetry — Harlem Renaissance
+James Mercer Langston Hughes was an American poet, social activist, novelist, playwright, and columnist from
+Joplin, Missouri. One of the earliest innovators of the literary art form called jazz poetry, Hughes is best known for
+his work during the Harlem Renaissance. He was famously dubbed 'the Poet Laureate of the Negro Race.' Hughes's
+poetry spoke directly to and for Black Americans at a time when their voices were systematically excluded from
+mainstream American culture. He used jazz rhythms, blues structures, and everyday speech to elevate the ordinary
+lives of working-class Black Americans into literature. His work is celebrated for its emotional honesty, political
+courage, and the way it turns anger into beauty without ever softening the truth.
+“Life is for the living. Death is for the dead. Let life be like music. And death a note unsaid.”
+Selected Poems
+1
+A Dream Deferred
+1951 · Poem
+hope · rage · loss
+"What happens to a dream when the world keeps saying not yet? Hughes asks whether a deferred dream dries
+up, festers, sags — or explodes. The final word is the one that ended American patience."
+Location: Montage of a Dream Deferred · Genre: Free Verse / Jazz Poetry
+2
+I Dream a World
+1945 · Poem
+hope · peace · identity
+"A world where no one laughs at another's pain. Hughes imagines a world of love and freedom where greed no
+longer warps the soul and misery is wrung from the earth. Simple, devastating, and still unfinished."
+Location: Street Scene (musical) · Genre: Lyric
+3
+Mother to Son
+1922 · Poem
+resilience · love · grief
+"Life is hard stairs, but you keep climbing anyway. A mother tells her son: life ain't been no crystal stair — but
+she has kept climbing despite the tacks and splinters, and so must he. Dignity, endurance, and love in a single
+extended metaphor."
+Location: The Crisis Magazine · Genre: Dramatic Monologue
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 15
+EMILY DICKINSON
+ POET
+ 
+Emily Dickinson
+American · 1830 – 1886 · Classical · Lyric Poetry — Slant rhyme, unconventional capitalization and dashes
+Emily Dickinson was an American poet who, though she lived almost entirely in seclusion and only a handful of
+her nearly 1,800 poems were published during her lifetime, is now regarded as one of the most important American
+poets. Her poetry is known for its unconventional capitalization, use of slant rhyme, and the compression of
+enormous feeling into very few words. She rarely left her Amherst home, yet her internal world was one of the
+most expansive in literary history. Her subjects — death, immortality, nature, love, and the self — were treated
+with a precise, scientific fascination that was entirely her own. The world wasn't ready for her while she lived; it
+has been catching up ever since.
+“I am nobody! Who are you? Are you nobody, too? Then there's a pair of us — don't tell! They'd advertise.”
+Selected Poems
+1
+Hope is the Thing with Feathers
+c. 1861 · Poem
+hope · wonder
+"Hope never asks for anything — it just keeps singing. Hope lives in the soul like a bird that perches and sings
+ceaselessly, through the gale, through the storm, in the chillest land, on the strangest sea — and never stops,
+never demands a crumb in return."
+Location: Poem 254 (Franklin numbering) · Genre: Lyric
+2
+Because I Could Not Stop for Death
+c. 1863 · Poem
+wonder · peace · melancholy
+"Death is not an ending — it is a quiet carriage ride into eternity. Death is personified as a courteous gentleman
+who pauses to give the speaker a lift. They pass school, fields, and the setting sun together. Centuries feel shorter
+than the day."
+Location: Poem 479 (Franklin numbering) · Genre: Lyric
+3
+I'm Nobody! Who Are You?
+c. 1861 · Poem
+identity · freedom · joy
+"The freedom of being unseen by the world. Dickinson celebrates anonymity over celebrity, privacy over fame —
+the pair of nobodies quietly whispering to each other while the somebodies croak their names to an admiring
+bog."
+Location: Poem 288 (Franklin numbering) · Genre: Lyric
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 16
+MAYA ANGELOU
+ POET
+ 
+Maya Angelou
+American · 1928 – 2014 · Contemporary · Free Verse, Spoken Word, Autobiography
+Maya Angelou was an American poet, memoirist, and civil rights activist. She published seven autobiographies,
+three books of essays, several books of poetry, and is credited with a list of plays, movies, and television shows
+spanning over 50 years. She received dozens of awards and more than 50 honorary degrees. Angelou is best known
+for her series of seven autobiographies, which focus on her childhood and early adult experiences. Her 1969
+memoir I Know Why the Caged Bird Sings made literary history as the first nonfiction bestseller by an African
+American woman. Her poetry is the voice of someone who has been silenced and refuses — absolutely refuses —
+to be silenced again.
+“You may write me down in history with your bitter, twisted lies. You may trod me in the very dirt. But still,
+like dust, I'll rise.”
+Selected Poems
+1
+Still I Rise
+1978 · Poem
+resilience · rage · identity
+"You can bury me in history's dirt and I will still rise. A poem of defiant joy — rising from the racist, sexist,
+violent history that tried to diminish Black womanhood. It rises like dust, like air, like the moon, like the sun, like
+hopes springing high."
+Location: And Still I Rise (collection) · Genre: Free Verse
+2
+Phenomenal Woman
+1978 · Poem
+identity · love · wonder
+"Power lives in how you carry yourself, not what the world tells you. Angelou's speaker is not conventionally
+beautiful and does not apologize for it — her phenomenon is in the fire in her eyes, the flash of her teeth, the
+swing in her waist, the joy in her feet."
+Location: And Still I Rise (collection) · Genre: Free Verse
+3
+Caged Bird
+1983 · Poem
+freedom · grief · hope
+"The bird that sings despite the bars. A free bird and a caged bird are placed side by side — one soars, the other
+can only sing. But the caged bird's song, heard on a distant hill, is the louder one. It sings of freedom it has never
+had and will not stop singing."
+Location: Shaker, Why Don't You Sing? (collection) · Genre: Free Verse
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 17
+PABLO NERUDA
+ POET
+ 
+Pablo Neruda
+Chilean · 1904 – 1973 · Modern · Free Verse, Surrealist Poetry — Odes, Canto General
+Pablo Neruda was the pen name and later legal name of the Chilean poet and diplomat Ricardo Eliécer Neftalí
+Reyes Basoalto. He chose his pen name after the Czech poet Jan Neruda. In 1971, Neruda won the Nobel Prize for
+Literature. Colombian novelist Gabriel Garcia Marquez once called him 'the greatest poet of the 20th century in
+any language.' Neruda's poetic style ranged from wildly erotic love poems written in his youth to great political
+manifestos and surrealist experiments. He had an extraordinary ability to make the political feel personal and the
+personal feel cosmic — a love poem becomes about all love, an ode to a pair of socks becomes a meditation on
+beauty and gratitude.
+“I want to do with you what spring does with the cherry trees.”
+Selected Poems
+1
+Tonight I Can Write
+1924 · Poem
+loss · love · melancholy
+"The ache of losing someone you still love. Tonight he can write the saddest lines — she loved him and he loved
+her, but the night is vast and she is not here. The repetition of the phrase is like someone turning a bruise to see if
+it still hurts. It does."
+Location: Twenty Love Poems and a Song of Despair · Genre: Free Verse / Love Elegy
+2
+Ode to My Socks
+1956 · Poem
+joy · wonder
+"Wonder in the ordinary — beauty lives in small things. A Chilean peasant woman knits Neruda two socks of
+pure wool and he is so overcome he wants to preserve them like rare objects, or eat them. The ode is a manifesto
+for finding the sacred in the everyday."
+Location: Odas Elementales · Genre: Ode
+3
+If You Forget Me
+1952 · Poem
+love · identity · loss
+"Love that is honest enough to be conditional. If you go, he goes. If you stay, he stays. The poem is not a plea —
+it is a statement of dignity. Love given fully, with the pride to walk away if it is not returned."
+Location: The Captain's Verses · Genre: Free Verse
+
+VERMILLION GALLERY
+Artist & Poet Reference — Project Content Document
+Confidential  |  v1.0  |  May 2025
+Page 18
+Appendix — Mood Tag Reference
+The 15 mood tags below form the shared vocabulary connecting artworks and poems across both gallery sections.
+Tags are stored as comma-separated values in the MySQL database and queried using FIND_IN_SET for
+automatic pairing.
+Tag
+Emotional Register
+Example Artwork
+Example Poem
+hope
+Aspiration, light, reaching
+Girl with Balloon
+Hope is the Thing with Feathers
+grief
+Loss, mourning, emptiness
+The Weeping Woman
+A Dream Deferred
+rage
+Protest, confrontation, anger
+Guernica
+Still I Rise
+wonder
+Awe, the sublime, amazement
+The Starry Night
+The Guest House
+love
+Tenderness, devotion, intimacy
+Madonna (Munch)
+On Love
+protest
+Political resistance, critique
+Flower Thrower
+Mother to Son
+identity
+Self, belonging, duality
+The Two Fridas
+Phenomenal Woman
+resilience
+Survival, defiance, endurance
+The Broken Column
+Still I Rise
+melancholy
+Bittersweet, nostalgia, quiet sadness
+Wheat Field with Crows
+Tonight I Can Write
+peace
+Calm, resolution, acceptance
+Dove of Peace
+Out Beyond Ideas
+pain
+Suffering, wounds, weight
+At Eternity's Gate
+On Pain
+freedom
+Liberation, escape, open horizons
+One Nation Under CCTV
+Caged Bird
+loss
+Absence, impermanence, goodbye
+The Potato Eaters
+If You Forget Me
+war
+Combat, devastation, civilian cost
+Napalm
+—
+joy
+Celebration, delight, laughter
+Ode to My Socks
+I'm Nobody! Who Are You?
+

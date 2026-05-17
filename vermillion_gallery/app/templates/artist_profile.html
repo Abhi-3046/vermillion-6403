@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}{{ artist.name }} | Vermillion Gallery{% endblock %}
+{% block meta_desc %}{{ artist.bio | truncate(150) }}{% endblock %}
+
+{% block content %}
+<div class="container fade-in" style="padding-top: 120px; min-height: 100vh;">
+    <div class="artist-header">
+        <img src="{{ artist.photo_url }}" alt="{{ artist.name }}" class="artist-photo">
+        <div class="artist-info">
+            <h1>{{ artist.name }}</h1>
+            <div class="nationality">{{ artist.nationality }} ({{ artist.birth_year }} &ndash; {% if artist.death_year %}{{ artist.death_year }}{% else %}Present{% endif %})</div>
+            <p class="bio">{{ artist.bio }}</p>
+            {% if artist.famous_quote %}
+            <div class="artist-quote">"{{ artist.famous_quote }}"</div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if artworks %}
+    <div style="margin-bottom: 80px;">
+        <div style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px; margin-bottom: 32px;">
+            <h2 style="font-size: 1.8rem; color: var(--charcoal);">Artworks</h2>
+        </div>
+        <div class="art-grid" style="padding: 0;">
+            {% for art in artworks %}
+            <div class="art-card" onclick="window.location='{{ url_for('artwork_detail', id=art.id) }}'">
+                <div class="card-image">
+                    <img src="{{ art.image_url }}" alt="{{ art.title }}" loading="lazy">
+                    <div class="card-mood">
+                        {% for t in art.mood_tags.split(',') %}
+                        <span class="mood-badge">{{ t.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h3>{{ art.title }}</h3>
+                    <div class="artist-name">{{ art.year }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if poems %}
+    <div style="margin-bottom: 80px;">
+        <div style="border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 16px; margin-bottom: 32px;">
+            <h2 style="font-size: 1.8rem; color: var(--charcoal);">Poetry</h2>
+        </div>
+        <div class="poem-grid" style="padding: 0;">
+            {% for poem in poems %}
+            <div class="poem-card" onclick="window.location='{{ url_for('poem_detail', id=poem.id) }}'">
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 16px; gap: 6px;">
+                    {% for t in poem.mood_tags.split(',') %}
+                    <span class="mood-badge" style="background: rgba(155,28,28,0.1); color: var(--crimson);">{{ t.strip() }}</span>
+                    {% endfor %}
+                </div>
+                <div class="poem-teaser">"{{ poem.teaser | replace('\n', '<br>') | safe }}"</div>
+                <div class="poem-meta" style="margin-top: 16px;">
+                    <span class="genre-tag">{{ poem.genre }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

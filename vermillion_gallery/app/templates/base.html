@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Vermillion Gallery{% endblock %}</title>
+    <meta name="description" content="{% block meta_desc %}Art & Poetry That Speaks Before You Ask — a curated gallery of paintings and poems connected by mood.{% endblock %}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="{{ url_for('index') }}" class="nav-logo">Vermillion<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('gallery') }}" {% if request.path == '/gallery' %}class="active"{% endif %}>Gallery</a></li>
+                <li><a href="{{ url_for('poetry') }}" {% if request.path == '/poetry' %}class="active"{% endif %}>Poetry</a></li>
+                <li><a href="{{ url_for('wander') }}" {% if request.path == '/wander' %}class="active"{% endif %}>Wander</a></li>
+                <li><a href="{{ url_for('about') }}" {% if request.path == '/about' %}class="active"{% endif %}>About</a></li>
+                <li><a href="{{ url_for('gallery') }}" class="nav-cta">Enter Gallery</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div style="position:fixed;top:80px;right:20px;z-index:9000">
+        {% for cat, msg in messages %}
+        <div style="background:{% if cat=='error' %}var(--crimson){% else %}var(--gold){% endif %};color:#fff;padding:12px 24px;border-radius:8px;margin-bottom:8px;font-size:.9rem">{{ msg }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+        <p>&copy; 2025 <a href="{{ url_for('index') }}">Vermillion Gallery</a> — Art & Poetry That Speaks Before You Ask</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

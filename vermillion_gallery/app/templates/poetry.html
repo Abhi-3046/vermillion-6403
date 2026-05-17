@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}The Written Wall — Vermillion Gallery{% endblock %}
+
+{% block content %}
+<div class="section-toggle" style="padding-top: 90px; border-bottom: none; background: transparent;">
+    <a href="{{ url_for('gallery') }}" class="toggle-btn">The Canvas Wall</a>
+    <a href="{{ url_for('poetry') }}" class="toggle-btn active">The Written Wall</a>
+    <a href="{{ url_for('wander') }}" class="toggle-btn">Wander Mode</a>
+</div>
+
+<div class="section-head fade-in" style="padding-top: 20px;">
+    <h1>The Written Wall</h1>
+    <p>Poetry that speaks to the human condition, organized by emotion.</p>
+</div>
+
+<div class="container fade-in">
+    <form action="{{ url_for('poetry') }}" method="GET" class="filter-bar">
+        <div class="mood-chips">
+            <a href="{{ url_for('poetry') }}" class="mood-chip {% if not current_mood %}active{% endif %}">All</a>
+            {% for m in moods %}
+            <a href="{{ url_for('poetry', mood=m, poet=current_poet, genre=current_genre, search=current_search) }}" class="mood-chip {% if current_mood == m %}active{% endif %}">{{ m }}</a>
+            {% endfor %}
+            <input type="hidden" name="mood" value="{{ current_mood }}">
+        </div>
+        <div style="flex-grow: 1;"></div>
+        <select name="poet" class="filter-select" onchange="this.form.submit()">
+            <option value="">All Poets</option>
+            {% for p in poets %}
+            <option value="{{ p.id }}" {% if current_poet|string == p.id|string %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="genre" class="filter-select" onchange="this.form.submit()">
+            <option value="">All Genres</option>
+            <option value="Free Verse" {% if current_genre == 'Free Verse' %}selected{% endif %}>Free Verse</option>
+            <option value="Lyric" {% if current_genre == 'Lyric' %}selected{% endif %}>Lyric</option>
+        </select>
+        <input type="text" name="search" class="search-box" placeholder="Search titles..." value="{{ current_search }}">
+    </form>
+
+    <div class="poem-grid" style="padding-bottom: 100px;">
+        {% for poem in poems %}
+        <div class="poem-card" onclick="window.location='{{ url_for('poem_detail', id=poem.id) }}'">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px; gap: 6px;">
+                {% for t in poem.mood_tags.split(',') %}
+                <span class="mood-badge" style="background: rgba(155,28,28,0.1); color: var(--crimson);">{{ t.strip() }}</span>
+                {% endfor %}
+            </div>
+            <div class="poem-teaser">"{{ poem.teaser | replace('\n', '<br>') | safe }}"</div>
+            <div class="poem-meta">
+                <span class="poet-name">{{ poem.poet_name }}</span>
+                <span class="genre-tag">{{ poem.genre }}</span>
+            </div>
+            <div class="card-stats" style="margin-top: 20px;">
+                <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span id="view-count-poem-{{ poem.id }}">{{ poem.total_views }}</span>
+                </span>
+                <button class="like-btn {% if poem.id in session.get('liked_poems', []) %}liked{% endif %}" onclick="event.stopPropagation(); toggleLike('poem', {{ poem.id }}, this)" aria-label="Like">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" class="like-icon"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="like-count">{{ poem.total_likes }}</span>
+                </button>
+            </div>
+        </div>
+        {% else %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 60px; color: var(--muted);">
+            <p>No poems found matching your current filters.</p>
+            <a href="{{ url_for('poetry') }}" class="btn btn-outline" style="margin-top: 20px; color: var(--charcoal); border-color: rgba(0,0,0,0.2);">Clear Filters</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
